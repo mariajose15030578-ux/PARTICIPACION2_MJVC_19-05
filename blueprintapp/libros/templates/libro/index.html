@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0"><i class="bi bi-journals me-2"></i>Libros</h2>
+    <a href="{{ url_for('bp_libro.create') }}" class="btn btn-success">
+        <i class="bi bi-plus-lg me-1"></i>Nuevo libro
+    </a>
+</div>
+{% if libros %}
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr><th>#</th><th>Título</th><th>Año</th><th>Autor</th><th class="text-center">Acciones</th></tr>
+            </thead>
+            <tbody>
+                {% for l in libros %}
+                <tr>
+                    <td class="text-muted">{{ l.id }}</td>
+                    <td class="fw-semibold">{{ l.titulo }}</td>
+                    <td>{{ l.anio }}</td>
+                    <td>{{ l.autor.nombre }}</td>
+                    <td class="text-center">
+                        <a href="{{ url_for('bp_libro.edit', id=l.id) }}" class="btn btn-sm btn-outline-warning me-1">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <form action="{{ url_for('bp_libro.delete', id=l.id) }}" method="POST" class="d-inline"
+                              onsubmit="return confirm('¿Eliminar este libro?')">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-info"><i class="bi bi-info-circle me-2"></i>No hay libros registrados.</div>
+{% endif %}
+{% endblock %}

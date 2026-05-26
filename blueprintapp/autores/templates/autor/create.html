@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-person-plus me-2"></i>Nuevo Autor</h5>
+            </div>
+            <div class="card-body p-4">
+                <form action="{{ url_for('bp_autor.create') }}" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Nombre</label>
+                        <input type="text" name="nombre" class="form-control" placeholder="Nombre del autor" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Nacionalidad</label>
+                        <input type="text" name="nacionalidad" class="form-control" placeholder="Ej: Boliviano" required>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-save me-1"></i>Guardar</button>
+                        <a href="{{ url_for('bp_autor.index') }}" class="btn btn-outline-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
